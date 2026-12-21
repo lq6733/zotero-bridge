@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zotero-bridge": {
+      "command": "/ABSOLUTE/PATH/TO/zotero-bridge/.venv/bin/zotero-bridge-mcp",
+      "args": []
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zotero-bridge": {
+      "command": "zotero-bridge-mcp",
+      "args": []
+    }
+  }
+}

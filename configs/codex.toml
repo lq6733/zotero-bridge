@@ -1,0 +1,3 @@
+[mcp_servers.zotero_bridge]
+command = "zotero-bridge-mcp"
+args = []

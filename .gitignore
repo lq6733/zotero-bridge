@@ -1,0 +1,25 @@
+# Python & virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Local caches, exports & personal data
+.cache/
+local/
+exports/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.bib
+*.pdf
+*.caj
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
