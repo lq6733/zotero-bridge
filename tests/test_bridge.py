@@ -202,6 +202,36 @@ class ZoteroBridgeTest(unittest.TestCase):
             self.assertIn("新的核心期刊论文测试", md)
             self.assertNotIn("某高校博士论文示例", md)
 
+    def test_mcp_schemas_gemini_compatible(self) -> None:
+        import asyncio
+        from zotero_bridge.mcp_server import mcp
+
+        forbidden_keys = {"anyOf", "oneOf", "allOf", "$defs", "$ref", "default", "title", "additionalProperties"}
+        allowed_types = {"string", "integer", "number", "boolean", "array", "object"}
+
+        def _walk(node: object, tool_name: str) -> None:
+            if isinstance(node, dict):
+                for k, v in node.items():
+                    self.assertNotIn(k, forbidden_keys, f"{tool_name} contains Gemini-incompatible key '{k}'")
+                    if k == "type":
+                        self.assertIn(v, allowed_types, f"{tool_name} has invalid type '{v}'")
+                    _walk(v, tool_name)
+            elif isinstance(node, list):
+                for item in node:
+                    _walk(item, tool_name)
+
+        tools = asyncio.run(mcp.list_tools())
+        self.assertEqual(len(tools), 8)
+        for t in tools:
+            schema = t.inputSchema
+            self.assertEqual(schema.get("type"), "object")
+            props = schema.get("properties")
+            self.assertIsInstance(props, dict)
+            self.assertGreater(len(props), 0, f"{t.name} should not have empty properties for Gemini compatibility")
+            for pname, pspec in props.items():
+                self.assertIn("description", pspec, f"{t.name}.{pname} missing description")
+            _walk(schema, t.name)
+
 
 if __name__ == "__main__":
     unittest.main()
